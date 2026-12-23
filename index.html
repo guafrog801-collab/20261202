@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>水上低多邊形公園</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="scene.js"></script>
+  </head>
+
+  <body>
+    <aside id="player-panel" aria-label="玩家角色設定">
+      <h1>玩家角色</h1>
+      <div id="stamp-progress" aria-live="polite">
+        <div><strong>集章進度</strong><span id="stamp-progress-text">0 / 5</span></div>
+        <progress id="stamp-progress-bar" value="0" max="5" aria-label="集章進度"></progress>
+        <p id="stamp-complete" hidden>全部集滿，探索完成！</p>
+      </div>
+      <details id="player-settings">
+        <summary>自訂玩家角色</summary>
+        <form id="player-form">
+          <label for="player-nickname">玩家暱稱</label>
+          <input id="player-nickname" name="nickname" type="text" maxlength="16" value="小島旅人" autocomplete="nickname">
+          <div class="color-settings">
+            <label for="player-shirt-color">上衣顏色</label>
+            <input id="player-shirt-color" name="shirtColor" type="color" value="#497daf">
+            <label for="player-hair-color">頭髮顏色</label>
+            <input id="player-hair-color" name="hairColor" type="color" value="#503329">
+          </div>
+          <label class="option"><input id="player-wears-hat" name="wearsHat" type="checkbox">戴帽子</label>
+          <label class="option"><input id="player-has-backpack" name="hasBackpack" type="checkbox" checked>背背包</label>
+          <label class="option"><input id="player-has-pet" name="hasPet" type="checkbox" checked>帶著寵物</label>
+          <button type="submit">套用角色設定</button>
+        </form>
+      </details>
+      <p id="player-status" role="status">點擊白色集章標籤前往地點；左鍵拖曳可旋轉攝影機。</p>
+    </aside>
+    <p id="stamp-description" role="status">點擊地圖上的白色集章標籤，前往景點收集紀念章。</p>
+    <script src="sketch.js"></script>
+  </body>
+</html>
